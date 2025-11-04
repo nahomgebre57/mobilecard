@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinterest Previews</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="preview__container">
+    <!-- Replace the PINTEREST_IMAGE_URL_X with the Pinterest image URL (copy image address) -->
+    <article class="preview mobile" data-img="https://www.pinterest.com/pin/1970393583109925/" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_2" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_3" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_4" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_5" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_6" tabindex="0"></article>
+    <article class="preview mobile" data-img="PINTEREST_IMAGE_URL_7" tabindex="0"></article>
+  </section>
+
+  <script>
+    // Apply the image URLs from data-img to each preview as a background.
+    document.querySelectorAll('.preview.mobile').forEach(el => {
+      const url = el.dataset.img;
+      if (url) {
+        // Use CSS variable so you can override or animate later if needed
+        el.style.setProperty('--img', `url("${url}")`);
+      }
+    });
+  </script>
+</body>
+</html>
